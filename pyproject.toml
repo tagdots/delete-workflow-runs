@@ -129,7 +129,7 @@ choices = [
   { value = "test", name = "test: Adding/fixing tests" },
   { value = "perf", name = "perf: Performance improvements" },
   { value = "refactor", name = "refactor: Code refactoring" },
-  { value = "dep", name = "dep: Dependency updates" }
+  { value = "dep", name = "dep: Dependency updates" },
 ]
 
 [[tool.commitizen.customize.questions]]
