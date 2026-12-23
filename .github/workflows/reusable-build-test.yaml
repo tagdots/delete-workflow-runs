@@ -18,8 +18,8 @@ on: # yamllint disable-line rule:truthy
 env:
   PACKAGE_NAME: delete_workflow_runs
   PYTHON_VERSION: "3.14.x"
-  TERRAFORM_VERSION: "1.15.x"
-  UV_VERSION: "0.12.x"
+  TERRAFORM_VERSION: "1.17.x"
+  UV_VERSION: "0.14.x"
 
 permissions:
   contents: read
@@ -72,7 +72,7 @@ jobs:
       - name: Upload distributions # https://github.com/marketplace/actions/upload-artifact
         if: ${{ !env.ACT }}
         id: upload-distributions
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: distributions-${{ env.PYTHON_VERSION }}
           path: dist/
@@ -133,7 +133,7 @@ jobs:
 
       - name: Upload coverage # https://github.com/marketplace/actions/upload-artifact
         if: ${{ !env.ACT }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-result
           path: htmlcov/
