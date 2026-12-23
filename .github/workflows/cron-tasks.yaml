@@ -9,7 +9,7 @@ on:
 
 env:
   PYTHON_VERSION: "3.14.x"
-  UV_VERSION: "0.12.x"
+  UV_VERSION: "0.14.x"
 
 permissions:
   actions: read
@@ -90,7 +90,26 @@ jobs:
           label: "Code Coverage"
           message: "${{ needs.pre-badge-coverage.outputs.COV_PER }}"
 
-  stale-workflow-runs:
+  delete-branches:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: read
+
+    steps:
+      - name: Run delete-branches # https://github.com/marketplace/actions/delete-github-branches
+        id: delete-branches
+        uses: tagdots/delete-branches@5b1552f97bafc0fefdb6d5029d568bb272d32f82 # 1.2.17
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          repo-url: ${{ github.server_url }}/${{ github.repository }}
+          max-idle-days: 10
+          exclude-branches: "badges,dev"
+          dry-run: false
+
+  delete-workflow-runs:
     runs-on: ubuntu-latest
 
     permissions:
@@ -133,25 +152,6 @@ jobs:
           days-before-close: 3
           delete-branch: true
 
-  stale-branches:
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
-      pull-requests: read
-
-    steps:
-      - name: Run delete-branches # https://github.com/marketplace/actions/delete-github-branches
-        id: delete-branches
-        uses: tagdots/delete-branches@5b1552f97bafc0fefdb6d5029d568bb272d32f82 # 1.2.17
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          repo-url: ${{ github.server_url }}/${{ github.repository }}
-          max-idle-days: 10
-          exclude-branches: "badges,dev"
-          dry-run: false
-
   update-pre-commit:
     runs-on: ubuntu-latest
 
@@ -182,9 +182,9 @@ jobs:
     needs:
       [
         badge-coverage,
-        stale-workflow-runs,
+        delete-branches,
+        delete-workflow-runs,
         stale-issues-prs,
-        stale-branches,
         update-pre-commit,
       ]
     runs-on: ubuntu-latest
@@ -199,9 +199,9 @@ jobs:
         run: |
           if ${{
             needs.badge-coverage.result == 'success'
-            && needs.stale-workflow-runs.result == 'success'
+            && needs.delete-branches.result == 'success'
+            && needs.delete-workflow-runs.result == 'success'
             && needs.stale-issues-prs.result == 'success'
-            && needs.stale-branches.result == 'success'
             && needs.update-pre-commit.result == 'success' }}; then
             echo "WORKFLOW_RESULT=:white_check_mark:" >> "$GITHUB_OUTPUT"
           else
@@ -220,9 +220,9 @@ jobs:
               *Workflow : ${{ github.workflow }} ${{ steps.get-overall-jobs-results.outputs.WORKFLOW_RESULT }}*
               ```
               URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\n
-              Job: badge-coverage      - ${{ needs.badge-coverage.result }}\n
-              Job: stale-workflow-runs - ${{ needs.stale-workflow-runs.result }}\n
-              Job: stale-issues-prs    - ${{ needs.stale-issues-prs.result }}\n
-              Job: stale-branches      - ${{ needs.stale-branches.result }}\n
-              Job: update-pre-commit   - ${{ needs.update-pre-commit.result }}
+              Job: badge-coverage       - ${{ needs.badge-coverage.result }}\n
+              Job: delete-branches      - ${{ needs.delete-branches.result }}\n
+              Job: delete-workflow-runs - ${{ needs.delete-workflow-runs.result }}\n
+              Job: stale-issues-prs     - ${{ needs.stale-issues-prs.result }}\n
+              Job: update-pre-commit    - ${{ needs.update-pre-commit.result }}
               ```"
