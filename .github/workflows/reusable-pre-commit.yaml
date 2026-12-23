@@ -7,9 +7,9 @@ on: # yamllint disable-line rule:truthy
   workflow_dispatch:
 
 env:
-  HADOLINT_VERSION: "v2.15.1"
+  HADOLINT_VERSION: "v2.17.0"
   PYTHON_VERSION: "3.14.x"
-  TERRAFORM_VERSION: "1.15.x"
+  TERRAFORM_VERSION: "1.17.x"
 
 permissions:
   contents: read
