@@ -2,7 +2,7 @@
 
 # Contributing
 
-Hi there! We're thrilled that you'd like to contribute to this project. Your contribution is encouraging to us all here at **tagdots-dev**.
+Hi there! We're thrilled that you'd like to contribute to this project. Your contribution is encouraging to us all here at **TAGDOTS**.
 
 Please note that this project is released with a [Contributor Code of Conduct][code-of-conduct]. By participating in this project you agree to abide by its terms.
 
@@ -24,7 +24,7 @@ We appreciate your time and effort and recommend the following:
 1. Submit separate pull requests for changes that are not dependent upon each other.
 
 1. [Fork and clone this repository][fork-a-repository].
-1. Configure and install the dependencies: `make test-install`
+1. Install dependencies.
 1. Create a new local branch: `git checkout -b <my-branch-name>`.
 1. Create/update your code changes.
 1. Create/update corresponding automated tests and documentation.
@@ -36,6 +36,6 @@ We appreciate your time and effort and recommend the following:
 - [How to Fork a Repo](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
 
 [code-of-conduct]: CODE_OF_CONDUCT.md
-[discussions]: https://github.com/tagdots-dev/python-test/discussions
-[issues]: https://github.com/tagdots-dev/python-test/issues
+[discussions]: https://github.com/tagdots/delete-workflow-runs/discussions
+[issues]: https://github.com/tagdots/delete-workflow-runs/issues
 [fork-a-repository]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo
