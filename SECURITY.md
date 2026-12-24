@@ -2,7 +2,7 @@
 
 # Security
 
-This document outlines the security policy and procedures at TagDots, Inc..
+This document outlines the security policy and procedures at **TAGDOTS**.
 
 - [Reporting security issues](#reporting-security-issues)
 - [Handling security issues](#handling-security-issues)
