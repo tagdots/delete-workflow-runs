@@ -10,7 +10,9 @@ usage:
 
 build:
 	@echo "***************************************************************************"
-	@echo "*** uv build"
+	@echo "*** uv build (builds project into distributable archives: tar.gz & .whl)"
+	@echo "*** Install main project packages: No"
+	@echo "*** Install dependency-groups    : No"
 	@echo "***************************************************************************"
 	PYTHONWARNINGS=error uv build
 
@@ -30,19 +32,22 @@ test:
 
 test-only:
 	@echo "***************************************************************************"
-	@echo "*** Install test dependency-group ONLY"
+	@echo "*** Install main project packages: No"
+	@echo "*** Install dependency-groups    : Yes (test)"
 	@echo "***************************************************************************"
 	uv sync --frozen --no-install-project --only-group test
 
 test-plus:
 	@echo "***************************************************************************"
-	@echo "*** Install dependency-groups for CICD"
+	@echo "*** Install main project packages: No"
+	@echo "*** Install dependency-groups    : Yes (test and security)"
 	@echo "***************************************************************************"
 	uv sync --frozen --no-install-project --only-group test --only-group security
 
 local-dev:
 	@echo "***************************************************************************"
-	@echo "*** Install all dependencies"
+	@echo "*** Install main project packages: Yes"
+	@echo "*** Install dependency-groups    : Yes (all)"
 	@echo "***************************************************************************"
 	uv sync --frozen --all-groups
 
