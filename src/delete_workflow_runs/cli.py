@@ -1,18 +1,3 @@
-"""
-GitHub Action Workflow Run Cleaner
-
-This CLI tool deletes GitHub Actions workflow runs from a repository
-based on either a minimum number of recent runs to keep (min-runs)
-or a maximum age in days (max-days). It also removes runs belonging
-to orphaned (deleted) workflows.
-
-Usage:
-    delete-workflow-runs --repo-url <url> [--min-runs N] [--max-days N] [--dry-run]
-
-Environment:
-    GH_TOKEN - required GitHub personal access token with action write scope.
-"""
-
 import concurrent.futures
 import json
 import os
@@ -58,7 +43,7 @@ def get_auth() -> Github:
     try:
         gh_token = os.environ["GH_TOKEN"]
         gh = Github(auth=Auth.Token(gh_token), per_page=100)
-        gh.get_rate_limit()
+        gh.current_rate_limits.update()
         return gh
 
     except KeyError:
@@ -641,11 +626,10 @@ def write_data_dict(
 @click.version_option(version=__version__)
 def main(dry_run, repo_url, min_runs, max_days):
     """
-    Main entry point for the workflow run deletion CLI.
-
-    Parses command-line arguments, validates inputs, authenticates with GitHub,
-    fetches workflow runs, identifies orphan and active runs, and deletes
-    runs based on the specified criteria (min-runs or max-days).
+    This CLI tool deletes GitHub Actions workflow runs from a repository
+    based on either a minimum number of recent runs to keep (min-runs)
+    or a maximum age in days (max-days). It also removes runs belonging
+    to orphaned (deleted) workflows.
 
     Supports dry-run mode to preview deletions without actually removing runs.
 
