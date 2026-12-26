@@ -55,7 +55,7 @@ runs:
       run: |
         # check for mutually exclusive options
         if [[ -n "$INPUT_MAX_DAYS" && -n "$INPUT_MIN_RUNS" ]]; then
-          echo "Error: max-days A and min-runs are mutually exclusive. Please select only one."
+          echo "Error: max-days and min-runs are mutually exclusive. Please select only one."
           exit 1
         fi
         if [[ -z "$INPUT_MAX_DAYS" && -z "$INPUT_MIN_RUNS" ]]; then
