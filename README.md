@@ -88,7 +88,13 @@ jobs:
 
 ### Example 1 - Sample JSON Data File Output
 
-Get the data output (data_dict.log) and extrat fields if necessary to:
+To read just the estimated API usage from `data_dict.log`, quote the hyphenated key in the jq filter:
+
+```bash
+jq '.["core-limit-usage-estimate"]' data_dict.log
+```
+
+You can extract fields from the same file to:
 
 - perform permanent delete after the dry-run if the usage estimate is below some threshold
 - notify users if workflow-runs count is above an abnormal level
